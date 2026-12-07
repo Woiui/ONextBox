@@ -1,0 +1,120 @@
+name: Sync upstream and build
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Daily at 03:17 UTC (11:17 Beijing). Scheduled workflows run from the default branch.
+    - cron: "17 3 * * *"
+  push:
+    branches:
+      - feature/projection-consent-auto-grant
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  FEATURE_BRANCH: feature/projection-consent-auto-grant
+  UPSTREAM_REPO: MiToverG422/ONextBox
+
+concurrency:
+  group: onextbox-sync-build
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Merge upstream/main
+    if: ${{ github.event_name != 'push' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ env.FEATURE_BRANCH }}
+          fetch-depth: 0
+
+      - name: Configure git
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Merge upstream without rewriting history
+        shell: bash
+        run: |
+          set -euo pipefail
+          git remote add upstream "https://github.com/${UPSTREAM_REPO}.git"
+          git fetch upstream main
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "Already contains upstream/main; nothing to merge."
+            exit 0
+          fi
+          if git merge --no-edit upstream/main; then
+            git push origin "HEAD:${FEATURE_BRANCH}"
+          else
+            git merge --abort || true
+            echo "::error::Upstream merge hit a conflict. Nothing was pushed; the feature branch is unchanged. Resolve locally, then re-run this workflow."
+            exit 1
+          fi
+
+  build:
+    name: Build debugSlim APK
+    needs: sync
+    if: ${{ !cancelled() && (needs.sync.result == 'success' || needs.sync.result == 'skipped') }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ env.FEATURE_BRANCH }}
+          fetch-depth: 0
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run unit tests and build
+        shell: bash
+        run: |
+          set -euo pipefail
+          ./gradlew :app:testDebugUnitTest :app:assembleDebugSlim \
+            "-PONEXTBOX_BUILD_CHANNEL=ci" \
+            "-PONEXTBOX_BUILD_TIMESTAMP=$(date +%s000)" \
+            --max-workers=1 --no-daemon --console=plain
+
+      - name: Prepare artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd app/build/outputs/apk/debugSlim
+          sha256sum -- *.apk > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: onextbox-projection-${{ github.run_number }}
+          path: |
+            app/build/outputs/apk/debugSlim/*.apk
+            app/build/outputs/apk/debugSlim/SHA256SUMS
+            app/build/outputs/apk/debugSlim/output-metadata.json
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports-${{ github.run_number }}
+          path: |
+            app/build/reports/tests/testDebugUnitTest/
+            app/build/test-results/testDebugUnitTest/*.xml
+          if-no-files-found: ignore
+          retention-days: 7
