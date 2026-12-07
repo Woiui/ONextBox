@@ -7,6 +7,7 @@ internal object ModuleHotReloadPolicy {
         "com.coloros.weather2", "com.android.photopicker", "com.oplus.engineermode",
         "com.heytap.pictorial", "com.heytap.browser",
         "system", "com.android.systemui", "com.oplus.screenshot", "com.oplus.screenrecorder",
+        "com.microsoft.deviceintegrationservice",
         "com.android.settings", "com.oplus.securitypermission", "com.oplus.safecenter", "com.android.permissioncontroller",
         "com.coloros.phonemanager", "com.coloros.colordirectservice", "com.oplus.metis", "com.oplus.ota", "com.oplus.sau",
         "com.android.launcher", "com.oplus.notificationmanager", "com.oplus.aod",
