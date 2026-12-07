@@ -233,6 +233,9 @@ class OosLspModuleEntry : XposedModule() {
         // Recovery and genuine phone reads stay active when feature hooks enter safe mode.
         preparePhoneRecovery(target)
         if (!AdaptationHookGate.isActive(profile)) return
+        com.mi.onextbox.diagnostics.RuntimeDiagnostics.measure("ProjectionConsentHooker.hook") {
+            ProjectionConsentHooker.hook(classLoader)
+        }
         if (packageName == PACKAGE_SYSTEM_UI) {
             SystemUiHookDispatcher.install(profile, classLoader, target.sourceDir, processName)
             return
@@ -380,7 +383,6 @@ class OosLspModuleEntry : XposedModule() {
             FileManagerCardRules.PACKAGE_NAME -> com.mi.onextbox.diagnostics.RuntimeDiagnostics.measure("FileManagerHooker.hook") { FileManagerHooker.hook(classLoader) }
 
             "com.oplus.securitypermission" -> com.mi.onextbox.diagnostics.RuntimeDiagnostics.measure("SecurityPermissionHooker.hook") { SecurityPermissionHooker.hook(classLoader) }
-            ProjectionConsentRules.PACKAGE -> com.mi.onextbox.diagnostics.RuntimeDiagnostics.measure("ProjectionConsentHooker.hook") { ProjectionConsentHooker.hook(classLoader) }
             AppLockDelaySettings.PACKAGE -> com.mi.onextbox.diagnostics.RuntimeDiagnostics.measure("AppLockDelayMenuHooker.hook") { AppLockDelayMenuHooker.hook(classLoader) }
 
             PhoneManagerSettings.PACKAGE_NAME -> {
