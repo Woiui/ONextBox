@@ -1135,6 +1135,9 @@
     <string name="feature_screen_capture_group">Снимки и запись экрана</string>
     <string name="feature_screen_capture_title">Снять ограничения на снимки и запись экрана</string>
     <string name="feature_screen_capture_summary">Разрешить снимки и запись экрана в защищённых приложениях</string>
+    <string name="feature_projection_consent_title">Без подтверждения трансляции</string>
+    <string name="feature_projection_consent_summary">Автоматически разрешать приложениям из списка запись или трансляцию экрана; остальные по-прежнему спрашивают</string>
+    <string name="feature_projection_consent_save_failed">Не удалось сохранить настройку трансляции</string>
     <string name="feature_screen_capture_save_failed">Не удалось сохранить настройки захвата</string>
     <string name="feature_large_network_type_title">Крупные значки типа сети</string>
     <string name="feature_large_network_type_summary">Использовать увеличенные значки типа сети</string>

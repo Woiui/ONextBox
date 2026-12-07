@@ -1135,6 +1135,9 @@
     <string name="feature_screen_capture_group">Ảnh chụp và quay màn hình</string>
     <string name="feature_screen_capture_title">Gỡ giới hạn chụp và quay màn hình</string>
     <string name="feature_screen_capture_summary">Cho phép chụp và quay màn hình trong ứng dụng được bảo vệ</string>
+    <string name="feature_projection_consent_title">Bỏ qua xác nhận truyền màn hình</string>
+    <string name="feature_projection_consent_summary">Tự động cho phép ứng dụng trong danh sách ghi hoặc truyền màn hình; ứng dụng khác vẫn hỏi</string>
+    <string name="feature_projection_consent_save_failed">Không thể lưu cài đặt truyền màn hình</string>
     <string name="feature_screen_capture_save_failed">Không thể lưu cài đặt chụp và quay màn hình</string>
     <string name="feature_large_network_type_title">Biểu tượng loại mạng lớn</string>
     <string name="feature_large_network_type_summary">Sử dụng biểu tượng loại mạng phóng to</string>

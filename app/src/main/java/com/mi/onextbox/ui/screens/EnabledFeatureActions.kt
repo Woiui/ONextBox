@@ -285,6 +285,7 @@ internal class EnabledFeatureActions {
         R.string.oshare_unlimited_title to { context, enabled -> OShareSettings.setEnabled(context, enabled) },
         R.string.phone_manager_skip_countdown_title to { context, enabled -> PhoneManagerSettings.setEnabled(context, enabled) },
         R.string.feature_screen_capture_title to { context, enabled -> ScreenCaptureSettings.set(context, enabled) },
+        R.string.feature_projection_consent_title to { context, enabled -> ProjectionConsentSettings.set(context, enabled) },
         R.string.feature_assistant_power_title to { context, enabled ->
             val next = modes.next(R.string.feature_assistant_power_title, LspConfig.getAssistantPowerMode(context), enabled, LspConfig.ASSISTANT_POWER_MODE_SYSTEM_DEFAULT, LspConfig.ASSISTANT_POWER_MODE_NONE)
             LspConfig.setAssistantPowerMode(context, next)

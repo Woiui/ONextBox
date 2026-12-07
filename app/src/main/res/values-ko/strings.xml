@@ -1135,6 +1135,9 @@
     <string name="feature_screen_capture_group">스크린샷 및 화면 녹화</string>
     <string name="feature_screen_capture_title">스크린샷 및 녹화 제한 해제</string>
     <string name="feature_screen_capture_summary">보호된 앱에서 스크린샷 및 화면 녹화 허용</string>
+    <string name="feature_projection_consent_title">화면 공유 확인 생략</string>
+    <string name="feature_projection_consent_summary">목록에 있는 앱의 화면 녹화·전송을 자동으로 허용합니다. 다른 앱은 계속 확인합니다</string>
+    <string name="feature_projection_consent_save_failed">화면 공유 설정을 저장할 수 없습니다</string>
     <string name="feature_screen_capture_save_failed">캡처 설정을 저장할 수 없습니다</string>
     <string name="feature_large_network_type_title">큰 네트워크 유형 아이콘</string>
     <string name="feature_large_network_type_summary">확대된 네트워크 유형 아이콘 사용</string>

@@ -1185,6 +1185,9 @@
     <string name="feature_screen_capture_group">截图与录屏</string>
     <string name="feature_screen_capture_title">解除截图录屏限制</string>
     <string name="feature_screen_capture_summary">允许在受保护的应用内截图和录屏</string>
+    <string name="feature_projection_consent_title">投屏免确认</string>
+    <string name="feature_projection_consent_summary">自动允许名单内的应用录制或投放屏幕，其他应用仍然询问</string>
+    <string name="feature_projection_consent_save_failed">无法保存投屏免确认设置</string>
     <string name="feature_screen_capture_save_failed">无法保存截图录屏设置</string>
     <string name="feature_large_network_type_title">大号网络类型图标</string>
     <string name="feature_large_network_type_summary">使用放大的网络类型图标</string>

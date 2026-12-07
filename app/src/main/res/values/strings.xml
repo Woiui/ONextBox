@@ -1192,6 +1192,9 @@
     <string name="feature_screen_capture_group">Screenshots and screen recording</string>
     <string name="feature_screen_capture_title">Remove screenshot and recording restrictions</string>
     <string name="feature_screen_capture_summary">Allow screenshots and screen recording in protected apps</string>
+    <string name="feature_projection_consent_title">Skip cast prompts</string>
+    <string name="feature_projection_consent_summary">Automatically allow listed apps to record or cast the screen; other apps still ask</string>
+    <string name="feature_projection_consent_save_failed">Could not save the cast prompt setting</string>
     <string name="feature_screen_capture_save_failed">Unable to save capture setting</string>
     <string name="feature_large_network_type_title">Large network type icons</string>
     <string name="feature_large_network_type_summary">Use enlarged network type icons</string>

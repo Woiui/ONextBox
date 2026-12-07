@@ -1135,6 +1135,9 @@
     <string name="feature_screen_capture_group">截圖與螢幕錄影</string>
     <string name="feature_screen_capture_title">解除截圖錄影限制</string>
     <string name="feature_screen_capture_summary">允許在受保護的應用程式內截圖和螢幕錄影</string>
+    <string name="feature_projection_consent_title">投放免確認</string>
+    <string name="feature_projection_consent_summary">自動允許名單內的應用程式錄製或投放螢幕，其他應用程式仍會詢問</string>
+    <string name="feature_projection_consent_save_failed">無法儲存投放免確認設定</string>
     <string name="feature_screen_capture_save_failed">無法儲存截圖錄影設定</string>
     <string name="feature_large_network_type_title">大號網路類型圖示</string>
     <string name="feature_large_network_type_summary">使用放大的網路類型圖示</string>

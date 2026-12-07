@@ -46,6 +46,7 @@ internal fun AndroidSystemFeaturesPage(
     SettingsSection(title = stringResource(R.string.feature_screen_capture_group))
     SettingsGroup {
         ScreenCaptureSettingsRow()
+        ProjectionConsentSettingsRow()
     }
     if (SideKeyFeaturePolicy.available) {
         SettingsSection(title = stringResource(R.string.side_key_group))

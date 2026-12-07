@@ -2786,6 +2786,7 @@ object LspConfig {
             AospVolumeSettings.reset(context)
             VolumeSafetyWarningSettings.set(context, false)
             ScreenCaptureSettings.set(context, false)
+            ProjectionConsentSettings.set(context, false)
             LargeNetworkTypeSettings.set(context, false)
             LargeNetworkTypeSettings.setSystemFont(context, false)
             LargeNetworkTypeSettings.setBold(context, false)

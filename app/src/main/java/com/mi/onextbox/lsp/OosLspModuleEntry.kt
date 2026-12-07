@@ -380,6 +380,7 @@ class OosLspModuleEntry : XposedModule() {
             FileManagerCardRules.PACKAGE_NAME -> com.mi.onextbox.diagnostics.RuntimeDiagnostics.measure("FileManagerHooker.hook") { FileManagerHooker.hook(classLoader) }
 
             "com.oplus.securitypermission" -> com.mi.onextbox.diagnostics.RuntimeDiagnostics.measure("SecurityPermissionHooker.hook") { SecurityPermissionHooker.hook(classLoader) }
+            ProjectionConsentRules.PACKAGE -> com.mi.onextbox.diagnostics.RuntimeDiagnostics.measure("ProjectionConsentHooker.hook") { ProjectionConsentHooker.hook(classLoader) }
             AppLockDelaySettings.PACKAGE -> com.mi.onextbox.diagnostics.RuntimeDiagnostics.measure("AppLockDelayMenuHooker.hook") { AppLockDelayMenuHooker.hook(classLoader) }
 
             PhoneManagerSettings.PACKAGE_NAME -> {

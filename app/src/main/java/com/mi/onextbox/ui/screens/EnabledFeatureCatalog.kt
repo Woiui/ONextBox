@@ -161,6 +161,7 @@ internal object EnabledFeatureCatalog {
         AdditionalFeatureDefinitions.gameSkins.catalogEntry(),
         Entry(R.string.feature_express_no_mini_program_title, FeaturePageMode.QuickAppServices) { context -> LspConfig.isExpressNoMiniProgramEnabled(context) },
         Entry(R.string.feature_screen_capture_title, FeaturePageMode.AndroidSystem) { context -> ScreenCaptureSettings.enabled(context) },
+        Entry(R.string.feature_projection_consent_title, FeaturePageMode.AndroidSystem) { context -> ProjectionConsentSettings.enabled(context) },
         Entry(R.string.feature_permission_old_dialog_title, FeaturePageMode.SecurityPermission) { context -> LspConfig.isPermissionFeatureEnabled(context, LspConfig.PermissionFeature.OldAppStartDialog) },
         Entry(R.string.feature_permission_always_allow_title, FeaturePageMode.SecurityPermission) { context -> LspConfig.isPermissionFeatureEnabled(context, LspConfig.PermissionFeature.AlwaysAllowAppStart) },
         Entry(R.string.feature_permission_unlock_restricted_title, FeaturePageMode.SecurityPermission) { context -> LspConfig.isPermissionFeatureEnabled(context, LspConfig.PermissionFeature.AutoUnlockRestrictedSettings) },
