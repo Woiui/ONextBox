@@ -187,7 +187,12 @@ private fun ProjectionConsentManagerDialog(
 
     val entryViews = remember(entries) {
         entries.mapNotNull { raw -> ProjectionConsentRules.parse(raw)?.let { raw to it } }
-            .sortedWith(compareBy({ it.second.packageName }, { it.second.activityName.orEmpty() }))
+            .sortedWith(
+                compareBy<Pair<String, ProjectionConsentRules.Entry>>(
+                    { it.second.packageName },
+                    { it.second.activityName.orEmpty() },
+                ),
+            )
     }
     val labels = remember(entryViews, context) {
         entryViews.associate { (_, entry) ->

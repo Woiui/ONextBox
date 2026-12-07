@@ -1214,7 +1214,7 @@
     <string name="feature_projection_consent_remove_title">Remove app?</string>
     <string name="feature_projection_consent_remove_summary">This app will ask for confirmation again.</string>
     <string name="feature_projection_consent_any_activity">Any consent page</string>
-    <string name="feature_projection_consent_scope_hint">After adding an app, approve LSPosed&apos;s scope request (or select it manually) and restart that app. The master switch takes effect immediately.</string>
+    <string name="feature_projection_consent_scope_hint">After adding an app, approve LSPosed\'s scope request (or select it manually) and restart that app. The master switch takes effect immediately.</string>
     <string name="feature_projection_consent_default">Default</string>
     <string name="feature_projection_consent_close">Close</string>
     <string name="feature_projection_consent_done">Done</string>
