@@ -127,7 +127,7 @@ android {
     sourceSets.getByName("main").assets.srcDir(androidLogoLicenseAssets.get().asFile)
     namespace = "com.mi.onextbox"
     compileSdk {
-        version = release(36)
+        version = release(37)
     }
 
     defaultConfig {
