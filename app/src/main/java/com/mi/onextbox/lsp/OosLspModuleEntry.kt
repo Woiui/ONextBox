@@ -236,6 +236,23 @@ class OosLspModuleEntry : XposedModule() {
         com.mi.onextbox.diagnostics.RuntimeDiagnostics.measure("ProjectionConsentHooker.hook") {
             ProjectionConsentHooker.hook(classLoader)
         }
+        if (profile == SystemAdaptationVersion.OxygenOs15) {
+            if (packageName == "com.oplus.battery" && processName == "$packageName:ui") {
+                BatteryCycleCountHooker.hook(classLoader)
+            } else if (packageName == PACKAGE_SETTINGS && processName == PACKAGE_SETTINGS) {
+                SettingsHomeEntryHooker.hook(classLoader)
+                SettingsHomeCleanupHooker.hook(classLoader)
+                SettingsAccountCardSizeHooker.hook(classLoader)
+                DisplayEnhancementThermalHooker.hookSettings(classLoader)
+                SettingsAppInfoCardHooker.hook(classLoader, nativePreferenceRows = true)
+                C15AboutOtaHooker.hook(classLoader)
+                SettingsProcessManager.hook(classLoader)
+                SettingsRealmeFeatures.hook(classLoader, oxygen15RealmeFeatures)
+            } else if (packageName == SoftwareUpdateSettings.PACKAGE_NAME || packageName == SoftwareUpdateSettings.SYSTEM_FILES_PACKAGE_NAME) {
+                Oxygen15SoftwareUpdateHooker.hook(packageName, classLoader, target.sourceDir)
+            }
+            return
+        }
         if (packageName == PACKAGE_SYSTEM_UI) {
             SystemUiHookDispatcher.install(profile, classLoader, target.sourceDir, processName)
             return
